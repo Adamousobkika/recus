@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B2A6B">
+<title>ADAMOU-SERVICES · Reçus</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<style>
+:root{--n:#1B2A6B;--o:#C9A84C;--bg:#F5F3EC;--tx:#1d2233;--ln:#d9d4c4}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--n);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:4px solid var(--o);display:flex;align-items:center;gap:10px}
+header h1{margin:0;font:700 17px Georgia,serif;letter-spacing:.5px;flex:1}header small{display:block;color:var(--o);font:italic 12px Georgia,serif}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+nav button{flex:1;min-height:46px;border:0;background:none;font:600 14px inherit;color:var(--n);border-bottom:3px solid transparent}
+nav button.on{border-color:var(--o)}
+#app{padding:14px;max-width:760px;margin:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{min-height:112px;border:2px solid var(--n);background:#fff;border-radius:10px;font:700 16px Georgia,serif;color:var(--n);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tile span{font-size:30px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+input,select,textarea{width:100%;min-height:46px;padding:9px 11px;border:1.5px solid var(--ln);border-radius:8px;font:16px inherit;background:#fff}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--o)}
+.btn{min-height:46px;padding:0 16px;border:0;border-radius:8px;background:var(--n);color:#fff;font:700 15px inherit;margin:4px 4px 4px 0}
+.btn.o{background:var(--o);color:#1b1b1b}.btn.g{background:#fff;color:var(--n);border:1.5px solid var(--n)}.btn.r{background:#fff;color:#a12;border:1.5px solid #a12}
+.card{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:12px;margin:10px 0}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tot{background:var(--n);color:#fff;border-radius:10px;padding:12px;margin-top:14px}.tot b{color:var(--o)}
+.err{background:#fde8e8;border:1px solid #a12;color:#7a1020;padding:10px;border-radius:8px;margin:10px 0}
+.warn{background:#fff6dc;border:1px solid var(--o);padding:10px;border-radius:8px;margin:10px 0}
+.muted{color:#666;font-size:13px}h2{font:700 20px Georgia,serif;color:var(--n);margin:6px 0}
+.x{color:#a12;font-weight:700}
+#rc{display:none;width:210mm;background:#fff;color:#111;margin:0 auto;font:12px/1.35 'Segoe UI',Arial,sans-serif}
+body.pvw #rc{display:block}
+.cp{position:relative;height:148mm;padding:9mm 12mm 6mm;overflow:hidden}
+.cp.one{height:auto;min-height:148mm}
+.hd{display:flex;gap:10px;align-items:center;border-bottom:3px solid #C9A84C;padding-bottom:6px}
+.hd img,.lg{width:17mm;height:17mm;border-radius:50%;object-fit:cover}
+.lg{background:#1B2A6B;color:#C9A84C;display:flex;align-items:center;justify-content:center;font:700 22px Georgia}
+.hd h3{margin:0;font:700 18px Georgia,serif;color:#1B2A6B}.hd p{margin:0;font-size:10px;color:#444}
+.bd{background:#1B2A6B;color:#fff;display:flex;justify-content:space-between;padding:5px 10px;margin:7px 0;font-weight:700}
+.bd i{color:#C9A84C;font-style:normal}
+.rc table{width:100%;border-collapse:collapse}
+#rc table{width:100%;border-collapse:collapse;margin-top:4px}
+#rc th{background:#f0ead3;color:#1B2A6B;text-align:left;padding:4px 6px;font-size:11px;border-bottom:2px solid #C9A84C}
+#rc td{padding:4px 6px;border-bottom:1px solid #ddd}#rc td.r,#rc th.r{text-align:right}
+.am{margin:7px 0 0 auto;width:60%}.am td:last-child{text-align:right;font-weight:700}
+.am tr.k td{background:#1B2A6B;color:#fff}.am tr.k td:last-child{color:#C9A84C}
+.sg{display:flex;justify-content:space-between;margin-top:9px;font-size:10px;color:#444}.sg div{width:44%;height:17mm;border-top:1px solid #777;padding-top:2px;text-align:center}
+.ft{position:absolute;left:12mm;right:12mm;bottom:4mm;text-align:center;font-size:9px;color:#555;border-top:1px solid #C9A84C;padding-top:2px}
+.wm{position:absolute;top:42%;left:0;right:0;text-align:center;font:800 54px Georgia;color:rgba(160,20,30,.16);transform:rotate(-20deg);pointer-events:none}
+.cut{border-top:1.5px dashed #999;margin:0 8mm;text-align:center;height:0}.cut:after{content:"✂ couper ici";position:relative;top:-8px;background:#fff;font-size:9px;color:#777;padding:0 6px}
+@media print{@page{size:A4;margin:0}body{background:#fff}header,nav,#app{display:none!important}#rc{display:block!important;zoom:1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header><div id="hl"></div><h1>ADAMOU-SERVICES<small>Former aujourd'hui, transformer demain.</small></h1></header>
+<nav id="nv"></nav><div id="app"></div><div id="rc"></div>
+<script>
+/* ===== DONNÉES ===== */
+const SV={
+FOR:['Formation','🎓',[['mod','Module','M'],['typ','Tarif','sel:Individuel,Groupe (3 et +)'],['ses','Dates de session'],['nbs','Nombre de séances','number'],['frm','Formateur']]],
+VID:['Montage vidéo','🎬',[['tit','Titre du projet'],['dur','Durée finale'],['fmt','Format de livraison'],['rev','Révisions incluses','number'],['liv','Date de livraison','date']]],
+MUS:['Chanson','🎵',[['tit','Titre'],['gen','Genre'],['lan','Langue'],['nbv','Nombre de versions','number'],['usa','Usage','sel:Personnel,Commercial']]],
+VIS:['Visuels','🖼️',[['sup','Type de support (affiche, logo, kakémono…)'],['dim','Dimensions'],['nbp','Nombre de propositions','number'],['fmt','Format de fichier']]],
+PHO:['Restauration photo','📷',[['nbp','Nombre de photos','number'],['eta','État initial'],['niv','Niveau de retouche','sel:Léger,Moyen,Complet'],['del','Délai']]],
+DIV:['Conseil et divers','🧾',[['lib','Libellé de la prestation']]]};
+const MODES=['Espèces','Airtel Money','Moov Money','Virement','Autre'];
+const CAT0="Marketing Digital;15000;10000\nIA appliquée;15000;10000\nMontage Vidéo IA;15000;10000\nCybersécurité;15000;10000\nPrompt Engineering;15000;10000\nPublisher;15000;10000\nExcel avancé;15000;10000\nWord avancé;15000;10000\nPowerPoint;15000;10000\nIA Musicale (Suno);15000;10000\nDropshipping;15000;10000\nCanva;15000;10000\nChatGPT Pro;15000;10000\nRecherche avec l'IA;15000;10000\nAnglais;5000;5000\nFrançais FLE;5000;5000\nInformatique débutant;5000;5000\nMontage vidéo sans IA;5000;5000\nArtisanat;0;0\nEntrepreneuriat;0;0";
+let S={rc:[],cnt:{},bk:Date.now(),cat:CAT0,cfg:{adr:"Quartier Moursal, N'Djaména, Tchad",tel:'+235 65 49 40 45 / +235 98 26 81 02',foot:'Ce reçu ne peut être remboursé.',logo:'',sig:'',two:false}};
+const $=s=>document.querySelector(s),T=n=>Math.round(+n||0);
+const F=n=>T(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,'\u00a0')+'\u00a0FCFA';
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const dfr=d=>d?d.split('-').reverse().join('/'):'';
+/* Stockage : IndexedDB, repli localStorage */
+const DB=new Promise(r=>{try{const q=indexedDB.open('adamou-recus',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+async function load(){const d=await DB;let v;try{v=d?await new Promise(r=>{const q=d.transaction('k').objectStore('k').get('s');q.onsuccess=()=>r(q.result);q.onerror=()=>r()}):JSON.parse(localStorage.getItem('s')||'null')}catch(e){}if(v)S={...S,...v,cfg:{...S.cfg,...v.cfg}}}
+async function save(){const d=await DB;try{if(d)d.transaction('k','readwrite').objectStore('k').put(JSON.parse(JSON.stringify(S)),'s');else localStorage.setItem('s',JSON.stringify(S))}catch(e){alert('Enregistrement impossible : espace insuffisant. Exportez une sauvegarde.')}}
+/* ===== MONTANT EN LETTRES ===== */
+const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],TD=['','','vingt','trente','quarante','cinquante','soixante'];
+function b100(n){if(n<20)return U[n];if(n<70){const d=n/10|0,r=n%10;return TD[d]+(r==1?' et un':r?'-'+U[r]:'')}if(n<80){const r=n-60;return'soixante'+(r==11?' et onze':'-'+U[r])}const r=n-80;return r?'quatre-vingt-'+U[r]:'quatre-vingts'}
+function b1000(n){const c=n/100|0,r=n%100;let s='';if(c)s=(c>1?U[c]+' ':'')+'cent'+(c>1&&!r?'s':'');if(r)s+=(s?' ':'')+b100(r);return s}
+function lettres(n){n=T(n);if(!n)return'Zéro franc CFA';const m=n/1e6|0,k=(n%1e6)/1000|0,r=n%1000,p=[];
+if(m)p.push((m>1?b1000(m)+' millions':'un million'));
+if(k){let w=b1000(k);if(/(cents|vingts)$/.test(w))w=w.slice(0,-1);p.push(k==1?'mille':w+' mille')}
+if(r)p.push(b1000(r));const s=p.join(' ');return s[0].toUpperCase()+s.slice(1)+' francs CFA'}
+/* ===== NAVIGATION ===== */
+let V='home',A=null,ERR='';
+function go(v,a){V=v;A=a;ERR='';document.body.classList.remove('pvw');draw();scrollTo(0,0)}
+function nav(){$('#nv').innerHTML=[['home','Accueil'],['hist','Historique'],['dash','Bilan'],['set','Réglages']].map(([k,t])=>`<button class="${V==k?'on':''}" onclick="go('${k}')">${t}</button>`).join('')}
+function draw(){nav();({home:vHome,form:vForm,hist:vHist,dash:vDash,set:vSet,prev:vPrev})[V]()}
+function bkBanner(){const j=(Date.now()-S.bk)/864e5;return j>7&&S.rc.length?`<div class="warn">Dernière sauvegarde il y a ${Math.floor(j)} jours. <button class="btn" onclick="expJSON()">Sauvegarder maintenant</button></div>`:''}
+/* ===== ACCUEIL ===== */
+function vHome(){$('#app').innerHTML=bkBanner()+`<h2>Nouveau reçu</h2><div class="grid">`+Object.entries(SV).map(([k,v])=>`<button class="tile" onclick="go('form',{s:'${k}'})"><span>${v[1]}</span>${v[0]}</button>`).join('')+`</div><p class="muted">${S.rc.length} reçu(s) enregistré(s) sur cet appareil.</p>`}
+/* ===== FORMULAIRE ===== */
+const cat=()=>S.cat.split('\n').map(l=>l.split(';')).filter(a=>a[0].trim()).map(a=>[a[0].trim(),T(a[1]),T(a[2]??a[1])]);
+function fld(id,lb,ty,v){ty=ty||'text';if(ty=='M')return`<label>${lb}</label><select id="f_${id}" onchange="auto()"><option value="">— Choisir —</option>${cat().map(c=>`<option ${c[0]==v?'selected':''}>${E(c[0])}</option>`).join('')}</select>`;
+if(ty.startsWith('sel:'))return`<label>${lb}</label><select id="f_${id}" onchange="auto()">${ty.slice(4).split(',').map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>`;
+return`<label>${lb}</label><input id="f_${id}" type="${ty}" ${ty=='number'?'inputmode="numeric" min="0"':''} value="${E(v)}">`}
+function vForm(){const s=A.s,r=A.r||{d:{}},d=r.d||{};
+$('#app').innerHTML=`<h2>${SV[s][1]} ${SV[s][0]}${r.no?' · '+r.no:''}</h2><div id="er"></div>`+
+fld('client','Nom et prénom du client','text',r.client)+fld('tel','Téléphone (WhatsApp)','tel',r.tel)+fld('date','Date','date',r.date||today())+
+SV[s][2].map(([i,l,t])=>fld(i,l,t,d[i])).join('')+
+fld('des','Désignation','text',r.des||(s=='FOR'?'':''))+
+`<div class="grid"><div>${fld('qte','Quantité','number',r.qte??1)}</div><div>${fld('pu','Prix unitaire (FCFA)','number',r.pu)}</div><div>${fld('rem','Remise (FCFA)','number',r.rem||0)}</div><div>${fld('ac','Acompte versé (FCFA)','number',r.ac)}</div></div>`+
+`<label>Mode de paiement</label><select id="f_mode">${MODES.map(m=>`<option ${m==r.mode?'selected':''}>${m}</option>`).join('')}</select>`+fld('obs','Observations','text',r.obs)+
+`<div class="tot"><div class="row"><span>Total</span><b id="t1"></b></div><div class="row"><span>Reste à payer</span><b id="t2"></b></div><div class="muted" style="color:#dde" id="t3"></div></div>
+<button class="btn o" onclick="saveRc()">Enregistrer et voir le reçu</button><button class="btn g" onclick="go('home')">Annuler</button>`;
+['qte','pu','rem','ac'].forEach(i=>$('#f_'+i).oninput=calc);calc()}
+const g=i=>$('#f_'+i)?.value.trim()??'';
+function auto(){if(A.s!='FOR')return;const c=cat().find(c=>c[0]==g('mod'));if(!c)return;$('#f_pu').value=g('typ').startsWith('Groupe')?c[2]:c[1];if(!g('des'))$('#f_des').value='Formation '+c[0];calc()}
+function calc(){const t=Math.max(0,T(g('qte'))*T(g('pu'))-T(g('rem')));$('#t1').textContent=F(t);$('#t2').textContent=F(t-T(g('ac')));$('#t3').textContent=lettres(t)}
+function saveRc(){const s=A.s,r=A.r||{},t=Math.max(0,T(g('qte'))*T(g('pu'))-T(g('rem'))),ac=T(g('ac')),er=[];
+if(!g('client'))er.push('Le nom du client est obligatoire.');if(!g('des'))er.push('La désignation est obligatoire.');
+if(!(T(g('pu'))>0))er.push('Le prix unitaire doit être supérieur à 0.');if(ac>t)er.push("L'acompte ne peut pas dépasser le total ("+F(t)+').');if(!g('date'))er.push('La date est obligatoire.');
+if(er.length){$('#er').innerHTML='<div class="err">'+er.join('<br>')+'</div>';scrollTo(0,0);return}
+const d={};SV[s][2].forEach(([i])=>d[i]=g(i));
+const n={...r,s,client:g('client'),tel:g('tel'),date:g('date'),des:g('des'),qte:T(g('qte')),pu:T(g('pu')),rem:T(g('rem')),ac,tot:t,mode:g('mode'),obs:g('obs'),d,ref:r.ref||A.ref||''};
+if(!r.no){const y=n.date.slice(0,4),k=s+'-'+y;S.cnt[k]=(S.cnt[k]||0)+1;n.no=`${s}-${y}-${String(S.cnt[k]).padStart(4,'0')}`;n.id=Date.now();n.x=false;S.rc.push(n)}else S.rc[S.rc.findIndex(x=>x.id==r.id)]=n;
+save();go('prev',{id:n.id})}
+/* ===== REÇU (aperçu, impression, PDF) ===== */
+function rcHTML(r){const dup=A&&A.dup,wm=r.x?'ANNULÉ':dup?'DUPLICATA':'',cf=S.cfg,
+det=Object.entries(r.d||{}).filter(([k,v])=>v).map(([k,v])=>{const l=SV[r.s][2].find(a=>a[0]==k)[1].replace(/ \(.*/,'');return`<b>${E(l)} :</b> ${E(v)}`}).join(' &nbsp;·&nbsp; ');
+const one=(lb)=>`<section class="cp ${cf.two?'':'one'}">${wm?`<div class="wm">${wm}</div>`:''}
+<div class="hd">${cf.logo?`<img src="${cf.logo}">`:'<div class="lg">A</div>'}<div style="flex:1"><h3>ADAMOU-SERVICES</h3><p>Centre de formation professionnelle et conseil digital</p><p>${E(cf.adr)} · ${E(cf.tel)}</p></div><div style="text-align:right;font:700 16px Georgia;color:#1B2A6B">REÇU DE PAIEMENT<div style="font:10px 'Segoe UI';color:#555">${lb}</div></div></div>
+<div class="bd"><span>N° <i>${r.no}</i></span><span>${SV[r.s][0]}</span><span>Date : <i>${dfr(r.date)}</i></span></div>
+<div>Reçu de <b>${E(r.client)}</b>${r.tel?' · Tél. '+E(r.tel):''}${r.ref?' · Solde du reçu '+E(r.ref):''}</div>
+<table><tr><th>Désignation</th><th class="r">Qté</th><th class="r">Prix unitaire</th><th class="r">Montant</th></tr><tr><td>${E(r.des)}</td><td class="r">${r.qte}</td><td class="r">${F(r.pu)}</td><td class="r">${F(r.qte*r.pu)}</td></tr>${r.rem?`<tr><td colspan="3">Remise</td><td class="r">− ${F(r.rem)}</td></tr>`:''}</table>
+${det?`<div style="font-size:10.5px;margin-top:4px">${det}</div>`:''}${r.obs?`<div style="font-size:10.5px;margin-top:2px"><b>Observations :</b> ${E(r.obs)}</div>`:''}
+<table class="am"><tr><td>Total</td><td>${F(r.tot)}</td></tr><tr><td>Acompte versé (${E(r.mode)})</td><td>${F(r.ac)}</td></tr><tr class="k"><td>Reste à payer</td><td>${F(r.tot-r.ac)}</td></tr></table>
+<div style="margin-top:5px;font-size:11px"><b>Arrêté la somme versée à :</b> <i>${lettres(r.ac)}</i></div>
+<div class="sg"><div>Signature du client</div><div>${cf.sig?`<img src="${cf.sig}" style="height:12mm;display:block;margin:auto">`:''}ADAMOU-SERVICES · cachet</div></div>
+<div class="ft">${E(cf.foot)}</div></section>`;
+return cf.two?one('Exemplaire client')+'<div class="cut"></div>'+one('Souche'):one('')}
+function vPrev(){const r=S.rc.find(x=>x.id==A.id);if(!r)return go('hist');
+$('#app').innerHTML=`<h2>${r.no}${r.x?' · ANNULÉ':''}</h2><button class="btn" onclick="window.print()">Imprimer</button><button class="btn o" onclick="pdf()">Télécharger le PDF</button><button class="btn g" onclick="wa()">WhatsApp</button><button class="btn g" onclick="go('hist')">Retour</button><p class="muted">Aperçu réduit à l'écran. L'impression et le PDF sont en A4.</p>`;
+$('#rc').innerHTML=rcHTML(r);document.body.classList.add('pvw');fit()}
+function fit(){const e=$('#rc');e.style.zoom=Math.min(1,(innerWidth-12)/794)}
+addEventListener('resize',()=>{if(V=='prev')fit()});
+async function pdf(){const r=S.rc.find(x=>x.id==A.id),e=$('#rc');if(!window.html2pdf)return alert("Le module PDF n'est pas encore chargé. Connectez-vous une fois à Internet, ou utilisez Imprimer puis « Enregistrer en PDF ».");
+e.style.zoom=1;try{await html2pdf().set({margin:0,filename:r.no+'_'+r.client.replace(/[^\wÀ-ÿ]+/g,'-')+'.pdf',image:{type:'jpeg',quality:.96},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(e).save()}catch(x){alert('Échec de la génération du PDF : '+x.message)}fit()}
+function wa(){const r=S.rc.find(x=>x.id==A.id);let t=(r.tel||'').replace(/\D/g,'');if(t.length==8)t='235'+t;
+const m=`ADAMOU-SERVICES\nReçu n° ${r.no} du ${dfr(r.date)}\nMontant total : ${F(r.tot)}\nVersé : ${F(r.ac)}\nReste à payer : ${F(r.tot-r.ac)}\nMerci de votre confiance.`;open('https://wa.me/'+t+'?text='+encodeURIComponent(m))}
+/* ===== HISTORIQUE ===== */
+let H={q:'',s:'',a:'',b:''};
+function vHist(){$('#app').innerHTML=`<h2>Historique</h2><input id="hq" placeholder="Rechercher : nom, numéro, service, date" value="${E(H.q)}"><div class="grid"><div><label>Service</label><select id="hs"><option value="">Tous</option>${Object.entries(SV).map(([k,v])=>`<option value="${k}" ${H.s==k?'selected':''}>${v[0]}</option>`).join('')}</select></div><div></div><div><label>Du</label><input id="ha" type="date" value="${H.a}"></div><div><label>Au</label><input id="hb" type="date" value="${H.b}"></div></div><div id="hl2"></div>`;['hq','hs','ha','hb'].forEach(i=>$('#'+i).oninput=()=>{H={q:$('#hq').value,s:$('#hs').value,a:$('#ha').value,b:$('#hb').value};list()});list()}
+function list(){const q=H.q.toLowerCase();const L=S.rc.filter(r=>(!H.s||r.s==H.s)&&(!H.a||r.date>=H.a)&&(!H.b||r.date<=H.b)&&(!q||[r.client,r.no,SV[r.s][0],r.date,dfr(r.date),r.des].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.id-a.id);
+$('#hl2').innerHTML=L.length?L.map(r=>`<div class="card"><div class="row"><b>${r.no}</b><span>${dfr(r.date)}</span></div>${E(r.client)} · ${E(r.des)}<div class="row"><span>${F(r.tot)}${r.tot-r.ac>0?` · <span class="x">reste ${F(r.tot-r.ac)}</span>`:''}</span>${r.x?'<span class="x">ANNULÉ</span>':''}</div><button class="btn" onclick="go('prev',{id:${r.id},dup:1})">Réimprimer</button><button class="btn g" onclick="go('form',{s:'${r.s}',r:S.rc.find(x=>x.id==${r.id})})">Modifier</button><button class="btn g" onclick="dupl(${r.id})">Dupliquer</button>${r.x?'':`<button class="btn r" onclick="annul(${r.id})">Annuler</button>`}</div>`).join(''):'<p class="muted">Aucun reçu ne correspond. Créez-en un depuis l\'accueil.</p>'}
+function dupl(id){const r=S.rc.find(x=>x.id==id);go('form',{s:r.s,r:{...r,no:'',id:0,date:today(),ac:0,x:false}})}
+function annul(id){if(!confirm('Annuler ce reçu ? Son numéro reste utilisé.'))return;S.rc.find(x=>x.id==id).x=true;save();list()}
+/* ===== BILAN ===== */
+function vDash(){const ok=S.rc.filter(r=>!r.x),t=today(),d7=new Date(Date.now()-6*864e5).toISOString().slice(0,10),m=t.slice(0,7),sum=a=>a.reduce((s,r)=>s+r.ac,0);
+const grp=k=>{const o={};ok.forEach(r=>o[k(r)]=(o[k(r)]||0)+r.ac);return Object.entries(o).map(([a,b])=>`<div class="row"><span>${a}</span><b>${F(b)}</b></div>`).join('')||'<span class="muted">Aucune donnée</span>'};
+const du=ok.filter(r=>r.tot-r.ac>0);
+$('#app').innerHTML=`<h2>Bilan des encaissements</h2><div class="tot"><div class="row"><span>Aujourd'hui</span><b>${F(sum(ok.filter(r=>r.date==t)))}</b></div><div class="row"><span>7 derniers jours</span><b>${F(sum(ok.filter(r=>r.date>=d7)))}</b></div><div class="row"><span>Ce mois</span><b>${F(sum(ok.filter(r=>r.date.startsWith(m))))}</b></div></div>
+<div class="card"><b>Par service</b>${grp(r=>SV[r.s][0])}</div><div class="card"><b>Par mode de paiement</b>${grp(r=>r.mode)}</div>
+<div class="card"><b>Restes à payer : ${F(du.reduce((s,r)=>s+r.tot-r.ac,0))}</b>${du.map(r=>`<div class="row" style="margin-top:8px;border-top:1px solid var(--ln);padding-top:6px"><span>${E(r.client)}<br><span class="muted">${r.no}</span></span><span class="x">${F(r.tot-r.ac)}</span><button class="btn o" onclick="solde(${r.id})">Reçu de solde</button></div>`).join('')||'<p class="muted">Aucun solde en attente.</p>'}</div>`}
+function solde(id){const r=S.rc.find(x=>x.id==id),rs=r.tot-r.ac;go('form',{s:r.s,ref:r.no,r:{client:r.client,tel:r.tel,s:r.s,d:r.d,des:'Solde — '+r.des,qte:1,pu:rs,ac:rs,mode:r.mode,id:0,no:''}})}
+/* ===== RÉGLAGES & SAUVEGARDE ===== */
+function vSet(){const c=S.cfg;$('#app').innerHTML=`<h2>Réglages</h2><label>Logo officiel (une seule fois)</label><input type="file" id="lg" accept="image/*"><label>Signature numérisée (facultatif)</label><input type="file" id="sg" accept="image/*"><label>Adresse</label><input id="s_adr" value="${E(c.adr)}"><label>Téléphones</label><input id="s_tel" value="${E(c.tel)}"><label>Pied de page des reçus</label><input id="s_foot" value="${E(c.foot)}"><label><input type="checkbox" id="s_two" style="width:auto;min-height:0" ${c.two?'checked':''}> Deux exemplaires par feuille (client + souche)</label>
+<label>Catalogue des formations (une par ligne : nom;prix individuel;prix groupe)</label><textarea id="s_cat" rows="9">${E(S.cat)}</textarea>
+<button class="btn o" onclick="saveSet()">Enregistrer les réglages</button>
+<h2 style="margin-top:22px">Sauvegarde</h2><button class="btn" onclick="expJSON()">Exporter (JSON)</button><button class="btn g" onclick="expCSV()">Exporter l'historique (CSV)</button><label>Importer une sauvegarde JSON</label><input type="file" id="imp" accept=".json">`;
+const rd=(id,k)=>$(id).onchange=e=>{const f=e.target.files[0];if(!f)return;const R=new FileReader();R.onload=()=>{S.cfg[k]=R.result;save();alert('Image enregistrée.')};R.readAsDataURL(f)};rd('#lg','logo');rd('#sg','sig');
+$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const R=new FileReader();R.onload=()=>{try{const v=JSON.parse(R.result);if(!Array.isArray(v.rc))throw 0;if(!confirm('Remplacer toutes les données actuelles par cette sauvegarde ?'))return;S={...S,...v};save();go('home')}catch(x){alert('Fichier de sauvegarde invalide.')}};R.readAsText(f)}}
+function saveSet(){const c=S.cfg;c.adr=$('#s_adr').value;c.tel=$('#s_tel').value;c.foot=$('#s_foot').value;c.two=$('#s_two').checked;S.cat=$('#s_cat').value;save();alert('Réglages enregistrés.')}
+function dl(n,t,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
+function expJSON(){S.bk=Date.now();save();dl('ADAMOU-SERVICES_sauvegarde_'+today()+'.json',JSON.stringify(S),'application/json')}
+function expCSV(){const h=['Numéro','Date','Service','Client','Téléphone','Désignation','Total','Acompte','Reste','Mode','Statut'],q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';dl('ADAMOU-SERVICES_historique_'+today()+'.csv','\uFEFF'+[h.map(q).join(';')].concat(S.rc.map(r=>[r.no,r.date,SV[r.s][0],r.client,r.tel,r.des,r.tot,r.ac,r.tot-r.ac,r.mode,r.x?'ANNULÉ':'Valide'].map(q).join(';'))).join('\n'),'text/csv')}
+/* ===== PWA ===== */
+(function(){const ic="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='#1B2A6B'/><circle cx='256' cy='256' r='190' fill='none' stroke='#C9A84C' stroke-width='22'/><text x='256' y='330' font-size='230' text-anchor='middle' fill='#C9A84C' font-family='Georgia' font-weight='700'>A</text></svg>");
+const mf={name:'ADAMOU-SERVICES · Reçus',short_name:'Reçus ADAMOU',start_url:location.href.split('#')[0],display:'standalone',background_color:'#F5F3EC',theme_color:'#1B2A6B',icons:[{src:ic,sizes:'any',type:'image/svg+xml',purpose:'any'}]};
+const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));document.head.appendChild(l);
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+load().then(()=>go('home'));
+</script></body></html>
